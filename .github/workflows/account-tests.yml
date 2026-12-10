@@ -1,0 +1,18 @@
+name: Account beta tests
+on:
+  push:
+    branches: [main, 'feature/telegram-accounts']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --check assets/account.js
+      - run: node --test server/account.test.cjs
+      - run: node tools/check-club-progress.cjs
